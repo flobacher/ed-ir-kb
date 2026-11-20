@@ -1,0 +1,4 @@
+.DS_Store
+# snapshot copies of the real repos, which live in their own git repos
+ir-service/
+ir-ui/
