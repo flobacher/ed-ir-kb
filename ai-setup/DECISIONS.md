@@ -151,4 +151,4 @@ discrepancy is flagged.
 | Correct D14 in the architecture doc to "built in waves, switched over in one go" | Before the skills point at that doc. |
 | Bring the ir-ui status board changes into the real repo | Only the `knowledge-base` copy is updated. |
 | Run the new agents and skills in Copilot for the first time | Rollout step 2: dry run of "plan" in ir-service. |
-| First commit and remote for `knowledge-base`; replace the `ir-service/` and `ir-ui/` copies with submodules (decision 12) | First commit done 2026-11-20; no remote yet. Submodules need the Bitbucket URLs. |
+| First commit and remote for `knowledge-base`; replace the `ir-service/` and `ir-ui/` copies with submodules (decision 12) | First commit done 2026-11-20; remote is [`flobacher/ed-knowledge-base`](https://github.com/flobacher/ed-knowledge-base). Submodules need the Bitbucket URLs. |
