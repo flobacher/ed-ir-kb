@@ -3,7 +3,7 @@
 What we decided about the shared AI agent setup for `ir-service` and `ir-ui`, why, and what is still
 open. The design itself is in [README.md](README.md); this file records the reasoning behind it.
 
-Last updated: 2026-11-20 (BA onboarding decisions added).
+Last updated: 2026-11-27 (knowledge repo template added).
 
 ## 1. Goal
 
@@ -58,6 +58,7 @@ Plugin packaging:
 | 20 | **The core is our plan → fact-check → run pipeline** (the recommendation in §3). Matt Pocock's ideas are folded in, rewritten in our own words: test-first at seams named in the plan, vertical slices and expand–contract in `feature-planner`, separate Spec and Rules sections plus a code-smell list in `code-reviewer`, hypothesis-driven debugging in `implementer`. None of his files are copied. | Keeps the fact-checking step and unattended runs. Because nothing is copied, his licence doesn't restrict redistribution. |
 | 21 | **One marketplace, `ai-delivery`, with three plugins:** `delivery-core` (all projects), `delivery-migration` (migration projects), `delivery-ba` (knowledge repos). It lives in its own repo, [`flobacher/ed-copilot-plugin`](https://github.com/flobacher/ed-copilot-plugin). It replaces `shared/` and `sync.sh`. | Projects install only the packs they need. Plugins are versioned in one place and updated with `copilot plugin update`. |
 | 22 | `plan-runner` pushes and opens the PR, and updates Jira, **only when** the Profile sets `Open PR` and `Jira`. Unset, it hands back the PR body as before. | The Bitbucket route and the Jira status names are still open, so the first release works without them. |
+| 23 | **The knowledge repo template is a GitHub template repo**, [`flobacher/ed-kb-template`](https://github.com/flobacher/ed-kb-template) (private). It holds only the layout (`wiki/`, `decisions/`, `meetings/`, `tickets/`), an `AGENTS.md` with a `TODO` Profile, and `.github/copilot/settings.json`, which enables `delivery-core` and `delivery-ba` for the repo. The README walks the user to `kb-setup`, which adds `code/frontend` and `code/backend` as submodules. | The template copies files only once (decision 13), so it carries no agents or skills; the plugins do. `kb-setup` already adds the submodules, so the template doesn't repeat that. The `extraKnownMarketplaces` entry format still needs a test, because GitHub's docs show no example of it. |
 
 ## 3. Which workflow is the core? (decided: see 20)
 
@@ -137,7 +138,8 @@ discrepancy is flagged.
 |---|---|
 | Plugin repo hosting: Bitbucket next to the code, a customer GitHub org, or the LEAN-CODERS GitHub org | Follow up with the customer. |
 | Copilot CLI installs plugins from that host, with the auth BAs and devs have | Test once the host is chosen. |
-| Knowledge repo hosting (GitHub, per the BA plan) and whether the template becomes a GitHub template repo | Follows from the plugin hosting answer. |
+| Knowledge repo hosting (GitHub, per the BA plan). The template is a GitHub template repo (decision 23); it moves along with the plugin repo if the plugin repo moves | Follows from the plugin hosting answer. |
+| Test that the template's `.github/copilot/settings.json` registers the marketplace and installs the plugins on first `copilot` start | Fresh clone with a throwaway `COPILOT_HOME`. |
 | BA onboarding: Bitbucket read access (SSH key or HTTPS token) to clone the submodules | Plan the step; this is where non-technical users usually get stuck. |
 | CI service account with a Copilot seat and a read-only Bitbucket token, for unattended `wiki-maintainer` runs | Check the current Copilot CLI docs for the token type. |
 | Local code indexing on large repos (the knowledge repo isn't on GitHub's code index for Bitbucket code) | Try it on ir-service early. |
